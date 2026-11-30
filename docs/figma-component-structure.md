@@ -259,6 +259,16 @@ This is the standard every new component's Code Connect mapping should meet: eve
 
 Where a Figma variant encodes a spacing/gap value, name it as an explicit token or variable (e.g. `sizing/1` = 8px) and confirm the code side references the identical numeric value, ideally via the same semantic name (`theme.spacing(1)`), not a coincidentally-equal magic number. See `docs/web-component-page-pattern.md` §5 for the `MuiFormGroup`/`MuiFormControlLabel` `gap: 8` theme overrides that this Figma `sizing/1` token corresponds to.
 
+### 5.7 Icon masters: one inner layer, named exactly `Vector` (rule)
+
+Every single-colour icon master on the Icons page (`6594:47638`) must have **exactly one child layer, named exactly `Vector`** (a `VECTOR` or a flattened `BOOLEAN_OPERATION`). Not `Vetor`, `vector`, `Path`, `Union` or a group.
+
+- **Why:** components that host icons (`<Button>`, `<IconButton>`, `<Chip>`, `<MenuBar>`, …) colour the icon by overriding the fill of that inner layer. When someone swaps the icon (`↳ Start Icon` / `↳ End Icon`), Figma only carries the override across if the inner layer name matches. If it doesn't, the icon falls back to its own grey `Icon/Default` at 70% inside a teal button.
+- **Found 2026-11-30:** the Help icon was turning grey in Text buttons (23 Help buttons across the Benchmarks and Analytics files). Cause: 12 masters were named `Vetor` (Help, FilePDF/PPT/XHTML, TrendDown/Equal/Up, 5 Internal placeholders). All renamed to `Vector`, then a swap test confirmed Help, AccessTimeFilled and TrendDown take the Button colour on Text and Contained buttons.
+- **Exception:** multicolour logo icons built as groups (Excel, CSV) are not recoloured and must not be used inside buttons.
+- **How to check:** before publishing a new icon, confirm `component.children.length === 1` and `children[0].name === 'Vector'`. Then swap it into a `<Button>` Variant=Text instance and confirm the glyph uses the label's token at 100% opacity.
+- **Consumer files:** a chain of swaps through a non-conforming icon permanently drops the override on that instance. Fix such an instance by binding the glyph fill to the label's token (e.g. `Components/Button/Primary/Text/Text`) at opacity 1.
+
 ---
 
 ## 6. Step-by-Step Token Migration Workflow
@@ -367,6 +377,7 @@ A Documentation frame's own descriptive text can go stale relative to the compon
 - [ ] Every instance anywhere in either frame verified (by walking `instance.mainComponent.parent.id`) to resolve to the real, current master — zero orphan references to a legacy/imported library master.
 - [ ] Token migration workflow (§6) completed: mapping table, new tokens approved and created, rebind executed in batches, visual verification done at least twice with consecutive agreement.
 - [ ] Full-frame screenshot re-scan taken and visually diffed against this spec before calling the page done.
+- [ ] **New icons only:** single child layer named exactly `Vector` (§5.7), verified by a swap into a `<Button>` Variant=Text instance.
 
 ---
 

@@ -4,6 +4,8 @@
 **Web source:** two separate paths, neither wrapped in a custom component. EDGE custom icons are static `.svg` files in `public/icons/edge/` (127 files), rendered via literal `<img>` tags in `src/app/styleguide/icons/page.tsx`, served through `src/app/api/icons/route.ts`. MUI icons are imported directly from `@mui/icons-material` wherever needed. No `MuiSvgIcon` theme override exists in `src/theme/brandTheme.ts` (only nested `.MuiSvgIcon-root` selectors inside `MuiCheckbox`'s own sizing override, unrelated to a global icon theme entry).
 **Status:** 2026-08-06, structural build and token migration both complete. Gallery and Documentation frames built, legacy frame archived, `action/active` rebound to `Semantic/Icon/Default` across every icon whose fill actually used it (112 of 125, plus the wrapper's 4 Size variants), verified with 3 consecutive clean residual scans. Two real, disclosed gaps and one longer-term architecture question are flagged below, not silently resolved.
 
+> **Rule for new icons (2026-11-30):** every single-colour icon master needs **one child layer named exactly `Vector`**, otherwise it turns grey when swapped into a `<Button>`/`<IconButton>`/`<Chip>`. Full rule, root cause and check steps: [`figma-component-structure.md` §5.7](figma-component-structure.md#57-icon-masters-one-inner-layer-named-exactly-vector-rule).
+
 ## 1. Master component structure
 
 | Dimension | Figma | Web | Verdict |
