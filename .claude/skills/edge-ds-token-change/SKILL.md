@@ -24,12 +24,12 @@ Run `scripts/token-impact.js` via `use_figma` once per page (set `TOKEN_NAMES`).
 
 ## 2. Ask (explain why first)
 
-Present a short list:
+Present a short list (format only; fill every value from the scan, never estimate):
 ```
-Change: Components/Chip/Selected/Icon  Primary/900 → Primary/700
-Why approval: it re-colors every Chip Selected icon, plus 2 aliasing tokens.
-Reaches: 2 aliasing vars · 168 Chip variants · 3 doc pages · Knowledge (est.) · brandTheme.ts MuiChip (1 line) · edge-ds tokens (1)
-Visible: #00504d → #0e837d · contrast on white 9.8 → 4.9 (AA ✓)
+Change: Components/<X>/<Role>  <old alias> → <new alias>
+Why approval: <what visibly changes, and where>
+Reaches: <n> aliasing vars · <n> variants on <component> · <n> doc pages · <consumer files> · brandTheme.ts <style> · edge-ds tokens <n>
+Visible: <old hex> → <new hex> · contrast on <bg> <before> → <after>
 ```
 Then stop for his OK.
 
