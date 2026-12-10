@@ -55,8 +55,8 @@ export function AccordionSection({
         border: `1px solid ${colors.grey[300]}`,
         borderRadius: '16px',
         px: 4,
-        pt: 3,
-        pb: 3,
+        pt: 1, // Figma Sizing/1 (8px), Default + Expanded
+        pb: 1,
         '&.Mui-expanded': { pb: 4 },
       }}
     >
