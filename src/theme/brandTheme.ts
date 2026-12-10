@@ -2071,6 +2071,15 @@ const brandTheme = createTheme(baseTheme, {
         },
       },
     },
+    // Tooltip — Components/Tooltip/Background aliases Neutral/Grey/800
+    // (#424242, solid) since 2026-12-10. Stock MUI uses grey[700] at 92%
+    // alpha, which read too light over page content (Pay Tool sidebar).
+    MuiTooltip: {
+      styleOverrides: {
+        tooltip: { backgroundColor: colors.grey[800] },
+        arrow: { color: colors.grey[800] },
+      },
+    },
   },
 });
 
