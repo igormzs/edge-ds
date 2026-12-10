@@ -774,3 +774,12 @@ The only net changes:
 - Overview: new tile + `Doc / Overview Example / PayToolNavigationMenu` 4504:7904; Navigation Menu tile moved into the new row beside it (Menu + SpeedDial now 2-up).
 - New icon NavCSRD 4497:247 (Nav section, MenuBar + Icon swap lists). Code: NavCSRDIcon.
 - Flagged, not fixed: the rail uses NavSidebarCollapse / "Collapse menu" in its collapsed state, while NavigationMenu's Collapsed preset uses the expand icon and an "Expand menu" tooltip.
+
+### 2026-12-10 — `<EmpowerHeader> | App`: Sidebar layout + Online status
+- Set 4512:1605 now has 4 variants, Layout (Classic|Sidebar) × Status (Offline|Online). The Sidebar layout uses the Pay Tool `<Logo>`, an initials avatar (org initials, or the first letter of the email) and a new Email text prop. Classic keeps its ID and key; its props were re-keyed (#4310:x → #4512:x) by combineAsVariants.
+- New tokens, approved by Igor:
+  - `Components/Header/Status/Online/BG` → Brand/Success/50 (#e8f5e9). Scopes FRAME_FILL and SHAPE_FILL.
+  - `Components/Header/Status/Online/Border` → Brand/Primary/100 (#bce8e9). Scope STROKE_COLOR.
+  - Text and icon reuse Status/Text and Status/Icon. 0 existing tokens changed.
+- Code: no header Status tokens exist in `brandTheme.ts` or edge-ds `src/tokens` yet, so they go in the Pay Tool Setup dev PR.
+- Library needs a publish.
