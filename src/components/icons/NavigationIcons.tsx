@@ -5,7 +5,7 @@ import { createSvgIcon } from '@mui/material/utils';
 
 /**
  * EDGE-DS Navigation Menu icons — Figma: Icons page › `<Navigation> Section`
- * (11 standalone icons, also in the `<Icon>` swap list). Paths are exported
+ * (12 standalone icons, also in the `<Icon>` swap list). Paths are exported
  * from the Figma masters (strokes outlined + unioned into one shape), so they
  * render as plain fills and follow `color` / `fontSize` like any MUI icon.
  */
@@ -88,4 +88,10 @@ export const NavSidebarExpandIcon = createSvgIcon(
     <path {...e} d={SIDEBAR_FRAME} />
   </>,
   'NavSidebarExpand',
+);
+
+/** CSRD Reporting (Pay Tool). Geometry = MUI AssessmentOutlined (Figma NavCSRD). */
+export const NavCSRDIcon = createSvgIcon(
+  <path {...e} d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 16H5V5h14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z" />,
+  'NavCSRD',
 );
