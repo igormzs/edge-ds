@@ -766,3 +766,11 @@ The only net changes:
 - `Components/Tooltip/Background`: raw #616161 @ 90% → alias **Neutral/Grey/800** (#424242, solid). Igor approved (his manual Pay Tool value was #3B3B3B; nearest on-scale step chosen). No aliasing vars; 19 bound layers on the Tooltip page; doc token note updated.
 - Code: `brandTheme.ts` gets a `MuiTooltip` override (tooltip + arrow → grey[800]). Dev repo `src/tokens/source/edge-palette.ts` still has `#616161e5` (pending PR).
 - Library needs a publish for consumer files to pick it up.
+
+### 2026-12-10 — `<PayToolNavigationMenu>` promoted + documented
+- Set 4501:3697 (8 variants, Page × Expanded) on the Navigation Menu page, rebuilt from local MenuBar / Divider / Nav icons. Expanded width bound to Components/Navigation/Width.
+- Own doc pair: `<PayToolNavigationMenu> - Component Gallery` 4503:3516 (real set reparented, page-pair axis labels) + `- Documentation` 4504:3442 (cloned from NavigationMenu's: Intro, Visual Preview, Anatomy & Tokens, Usage & A11y, Figma Component Properties, Key Props (code, proposed)).
+- Checks: 0 raw fills, 0 remote instances, 0 em dashes; 22 unstyled = the mono Prop/Type cells (SOP exception); legacy scan 0 twice (853 nodes).
+- Overview: new tile + `Doc / Overview Example / PayToolNavigationMenu` 4504:7904; Navigation Menu tile moved into the new row beside it (Menu + SpeedDial now 2-up).
+- New icon NavCSRD 4497:247 (Nav section, MenuBar + Icon swap lists). Code: NavCSRDIcon.
+- Flagged, not fixed: the rail uses NavSidebarCollapse / "Collapse menu" in its collapsed state, while NavigationMenu's Collapsed preset uses the expand icon and an "Expand menu" tooltip.
