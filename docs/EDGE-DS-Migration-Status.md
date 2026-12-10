@@ -809,3 +809,10 @@ The only net changes:
 - `<PayToolNavigationMenu>`: in the 4 Instructions/Account variants the Variables (NavSettings) icon kept `NavigationMenu/Item/ActivePath` from the Variables variant they were cloned from. Rebound to `Components/Icon/Fill/Default` (70%). Only the current page is teal now.
 - New `<TableRowActions>` (set 4532:11616, key 35b52326…, Table page, own section after `<TableCell>`), approved by Igor: State Enabled|Disabled; `Edit?` / `Delete?` booleans; IconButton Small Primary + EditFilled and Error + DeleteFilled, gap Sizing/1 (8). Goes in the `Instance` slot of a `<TableCell>` (added to its preferred values). Replaces the Pay Tool Setup local "Table Cell / Row Actions" (12 instances swapped, local deleted).
 - Both published. Code: `TableRowActions` component goes in the Pay Tool Setup PR.
+
+### 2026-12-10 — Icons ManageAccountsOutlined + TuneOutlined; Pay Tool Account v2
+- DS Icons: added `ManageAccountsOutlined` (4537:243) and `TuneOutlined` (4537:251), MUI glyphs, single `Vector` layer @0.7, in `<Icon>` swap list. Published.
+- Pay Tool Setup (VYhx22…): "Account - User settings" renamed "Account - User management" (search toolbar, users table with `<TableRowActions>`), new "Account - Preferences" (card + `<Switch>`). Header shows email + role, no Reset password.
+- Account tabs on all 7 Account frames: Active licenses = SubmitReport, User management = ManageAccountsOutlined, Preferences = TuneOutlined (active Icon/Fill/Brand, inactive Icon/Fill/Default @0.7).
+- Empower tag: `<Chip>` Small Primary Subtle + Outlined border/text + italic label, kept as a product override inside the local `Table Cell / Email` component (no new DS variant until a second use).
+- Igor: Cancel buttons in Account entry/leave modals set to Warning.
