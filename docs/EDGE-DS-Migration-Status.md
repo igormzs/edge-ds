@@ -783,3 +783,18 @@ The only net changes:
   - Text and icon reuse Status/Text and Status/Icon. 0 existing tokens changed.
 - Code: no header Status tokens exist in `brandTheme.ts` or edge-ds `src/tokens` yet, so they go in the Pay Tool Setup dev PR.
 - Library needs a publish.
+
+### 2026-12-10 — `<Avatar>`: Brand + Brand Inverse tones
+- New `Tone` values on set 6587:47403, approved by Igor: **Brand** (light teal) and **Brand Inverse** (dark teal). The set grew from 81 to 153 variants (36 + 36, mirroring the Inverse matrix: Text/Icon × Filled/Outlined; Image has no tone).
+- New tokens:
+  - `Components/Avatar/Brand/BG` → Brand/Primary/100 (#bce8e9). Brand/Text and Brand/Icon → Brand/Primary/900 (#04554e), 6.6:1.
+  - `Components/Avatar/BrandInverse/BG` → Brand/Primary/800 (#00726d). BrandInverse/Text and BrandInverse/Icon → Semantic/Text/Inverse, 5.8:1.
+  - Primary/800 text on Primary/100 was rejected: 4.4:1 fails AA for small initials.
+  - Fills are solid; the grey tones use 70% alias opacity. 0 existing tokens changed.
+- Pre-existing gaps fixed along the way:
+  - The Inverse Text variants were missing their Initials and Badge prop refs (27 refs, mirrored from Default).
+  - All Outlined Text variants (36) had no Initials ref.
+- Gallery: Brand and Brand Inverse columns were added, the frame was widened to 1498, the subtitle now says 153 variants, and the Documentation frame moved +462. The Documentation frame itself is not updated yet.
+- `<EmpowerHeader> | App` Sidebar (Offline and Online): the avatar is now `Tone=Brand`.
+- Code: `edge-ds/src/tokens/avatar.ts` needs `brand` and `brandInverse` objects, which go in the Pay Tool Setup PR.
+- Library needs a publish.
