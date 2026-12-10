@@ -798,3 +798,9 @@ The only net changes:
 - `<EmpowerHeader> | App` Sidebar (Offline and Online): the avatar is now `Tone=Brand`.
 - Code: `edge-ds/src/tokens/avatar.ts` needs `brand` and `brandInverse` objects, which go in the Pay Tool Setup PR.
 - Library needs a publish.
+
+### 2026-12-10 — `<Card> | Variable`: `Default?` chip
+- New BOOLEAN property `Default?` (off by default) on set 3279:63312, approved by Igor. It shows a hidden `<Chip>` "Default" right after the title in all 3 variants; the title is now FILL.
+- Used by Gender in the Pay Tool Setup "Free Input analysis" screen.
+- Allowed values already has 10 chips; screens hide the unused ones per instance (no change needed).
+- Published and verified by import in the Setup file. Code: `VariableCard` needs an `isDefault` prop, which goes in the Pay Tool Setup PR.
