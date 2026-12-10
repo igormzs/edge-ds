@@ -804,3 +804,8 @@ The only net changes:
 - Used by Gender in the Pay Tool Setup "Free Input analysis" screen.
 - Allowed values already has 10 chips; screens hide the unused ones per instance (no change needed).
 - Published and verified by import in the Setup file. Code: `VariableCard` needs an `isDefault` prop, which goes in the Pay Tool Setup PR.
+
+### 2026-12-10 — `<PayToolNavigationMenu>` icon fix + new `<TableRowActions>`
+- `<PayToolNavigationMenu>`: in the 4 Instructions/Account variants the Variables (NavSettings) icon kept `NavigationMenu/Item/ActivePath` from the Variables variant they were cloned from. Rebound to `Components/Icon/Fill/Default` (70%). Only the current page is teal now.
+- New `<TableRowActions>` (set 4532:11616, key 35b52326…, Table page, own section after `<TableCell>`), approved by Igor: State Enabled|Disabled; `Edit?` / `Delete?` booleans; IconButton Small Primary + EditFilled and Error + DeleteFilled, gap Sizing/1 (8). Goes in the `Instance` slot of a `<TableCell>` (added to its preferred values). Replaces the Pay Tool Setup local "Table Cell / Row Actions" (12 instances swapped, local deleted).
+- Both published. Code: `TableRowActions` component goes in the Pay Tool Setup PR.
