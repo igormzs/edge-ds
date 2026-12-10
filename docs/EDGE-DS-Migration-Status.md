@@ -825,3 +825,4 @@ The only net changes:
 - Table: `<TableRowActions>` in Anatomy, Tokens, Usage, Accessibility and Key Props.
 - Icons: counts 95 Filled / 60 Outlined / 193 masters.
 - Checks: legacy scan 0 on all 6 doc/gallery scopes (one pass). Flagged, not fixed: `<EmpowerHeader> | App` masters use remote icon copies (InfoOutlined, PersonFilled, NotificationsFilled, LogoutFilled); no Header & Footer tile on the Overview Component Index; Header doc callout text unstyled; Table doc says "no code exists" (stale); badge rows still on Header and Avatar docs.
+- Follow-up (Igor OK): `<EmpowerHeader> | App` masters now use the local DS icons (10 swaps: InfoOutlined, PersonFilled, NotificationsFilled, LogoutFilled; fills kept); Header & Footer page has 0 remote instances. Overview: new "Header & Footer" tile (Navigation section, links to the doc frame) with preview component `Doc / Overview Example / Header & Footer`. Needs publish.
