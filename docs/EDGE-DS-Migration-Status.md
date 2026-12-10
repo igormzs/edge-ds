@@ -816,3 +816,12 @@ The only net changes:
 - Account tabs on all 7 Account frames: Active licenses = SubmitReport, User management = ManageAccountsOutlined, Preferences = TuneOutlined (active Icon/Fill/Brand, inactive Icon/Fill/Default @0.7).
 - Empower tag: `<Chip>` Small Primary Subtle + Outlined border/text + italic label, kept as a product override inside the local `Table Cell / Email` component (no new DS variant until a second use).
 - Igor: Cancel buttons in Account entry/leave modals set to Warning.
+
+### 2026-12-10 — Docs for the Pay Tool Setup sidebar group
+- `<PayToolNavigationMenu>`: gallery shows 12 variants with Instructions/Account captions; docs list the 6 Page values, the footer-page rule and the "only the current page is teal" icon rule.
+- Header & Footer: `<EmpowerHeader> | App` added to Components & Properties (Layout, Status, text/booleans/Avatar), Usage, Accessibility and Dev Handoff (`EmpowerAppHeader`, new props layout/statusTone/email/avatar); axis labels on its gallery section; 3 em dashes removed.
+- Avatar: Brand / Brand Inverse token text (6.6:1 and 5.8:1), usage rule, Key Props `tone` + `appearance`; counts 153; 7 fixed-height containers set to hug (text was clipped); 38 unstyled texts bound to doc styles.
+- Card: `isDefault` Key Prop, anatomy and usage for the Default? chip.
+- Table: `<TableRowActions>` in Anatomy, Tokens, Usage, Accessibility and Key Props.
+- Icons: counts 95 Filled / 60 Outlined / 193 masters.
+- Checks: legacy scan 0 on all 6 doc/gallery scopes (one pass). Flagged, not fixed: `<EmpowerHeader> | App` masters use remote icon copies (InfoOutlined, PersonFilled, NotificationsFilled, LogoutFilled); no Header & Footer tile on the Overview Component Index; Header doc callout text unstyled; Table doc says "no code exists" (stale); badge rows still on Header and Avatar docs.
