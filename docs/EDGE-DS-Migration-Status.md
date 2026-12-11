@@ -845,3 +845,16 @@ The only net changes:
 - Design repo: Dialog.figma.tsx fixed (pointed at the page, mapped a non-existent "Open" prop) → commit 31f9b59.
 - Figma wording fix: Pager keeps MobileStepper Small Text buttons (description + usage bullet).
 - Dev repo fixes: proposed, not applied; need Igor's OK (outward-facing PR).
+
+### 2026-12-11 — Modal patterns applied across Pay Tool + Empower (steps 2–4)
+- Published by Igor (twice: Dialog family, then the MobileStepper fix). Igor confirmed heading-xs titles + Medium buttons for every modal type on both platforms.
+- DS fix: `<MobileStepper>` 6576:51238 — Next button had End Icon off (no chevron); disabled Back chevron was Semantic/Icon/Default, now Components/Button/Disabled/Text (all 3 variants).
+- Consumer files kept pointing at the old `<DialogActions>` after accepting updates; each footer was swapped to the published variant with `swapComponent` + `resetOverrides` on the buttons, labels re-set.
+- **Pay Tool Onboarding** (CGkBS…): T&C + Help ×3 → 900, heading-xs left titles, Brand Divider removed (4 local content masters), T&C Dividers?=True, "Accept & Continue" Medium + ✓ right-aligned, Help pager moved into Actions=Pager (1/3, 2/3, 3/3).
+- **Pay Tool Setup** (VYhx22…): Edit/Create variable → 600, DialogTitle added, content reflowed to 552, footer moved to DialogActions with "Delete" (Text Secondary) in the left slot; Remuneration / Type of employees → 900, Dividers?=True, counter in the left slot via new local `Content / Selection counter` (2184:17777); What's new → 900, bell header replaced by DialogTitle; Account ×3 → Cancel Outlined Primary, no icon.
+- **Action Plan** (xPKly…): Degree of completion ×2 + New action → 600, DialogTitle instead of the typed Title Row, Cancel + Save/Confirm; overlay frames resized to fit.
+- **Settings** (RFoNY…): Edit characteristics → "Add new" (Text) in the left slot, Cancel added.
+- **Benchmarks** (YsWrf…): CTC help 1/2 + 2/2 pager moved into Actions=Pager.
+- **Audit** (all 23 dialog instances, 5 files): widths ∈ {600, 900, 1200}; DialogTitle heading-xs left; no divider under title; no buttons/stepper in content; DialogActions on the new version; buttons Medium, ✓ CheckFilled on primary only, Outlined = Primary; pager buttons Small. 22/23 clean, 1 false positive (Instructions chapter heading in the reading pane). Prototype: all overlay/navigate links resolve.
+- Gotcha: toggling `<Dialog> | Elements` DialogTitle?/DialogActions? resets nested button labels and re-IDs children; re-query after every setProperties/swap.
+- Dev branch `feat/dialog-actions-modal-types` (local): c5c6902 + d1b72ff (footer icons use currentColor; MobileStepper transparent, Progress on Surface/Paper). All checks green, Storybook compared visually. PR pending Igor's OK (one package).
