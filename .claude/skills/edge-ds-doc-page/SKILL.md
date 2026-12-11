@@ -36,6 +36,7 @@ Standard: `docs/figma-component-structure.md` §0–§4 (frame anatomy, section 
 - `TEXT` property binding wipes weight overrides and bullet lists (`edge_ds_text_property_binding_gotcha`).
 - `cloned.fontName` can return `figma.mixed`. Use `getStyledTextSegments`.
 - Verify new frames in a **separate** call (`edge_ds_bridge_connectivity_gotcha`).
+- `setBoundVariableForPaint` keeps the placeholder colour of the paint you pass in. Seed it with `variable.resolveForConsumer(node).value` (rgb, opacity = alpha), never a black placeholder, or the node renders black in screenshots and exports.
 
 ## Done when
 
