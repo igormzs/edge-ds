@@ -835,3 +835,13 @@ The only net changes:
 - Gallery: `<DialogActions>` frame resized (was clipping the Pager row); Gallery Content set to Hug.
 - Checks: legacy scan 0 and remote instances 0 on the Dialog page, two runs (560 nodes).
 - NOT published. Consumer impact at publish: consumers that rely on the old Text-button defaults will switch to Contained/Outlined; consumers with variant overrides keep them. Next: code parity for `DialogActions` (left slot, pager), then publish (needs Igor's OK), then step 3 (fix the 14 modals per file).
+
+### 2026-12-11 — Dialog family code parity (after the modal-type update)
+- Matches: DialogTitle heading-xs + 16/24 padding; DialogContent 20/24 padding, dividers 16/24 + Semantic/Border/Divider; DialogActions gap 8; Paper, scrim, elevation 24, radius.
+- DialogTitle Info? / Close?: in code only on the open Benchmarks branch (commit "[#66] add Benchmarks Help dialogs and DialogTitle close button"), not on master yet.
+- Mismatch: DialogActions padding. Figma 8 top / 24 right, bottom, left; code uses the MUI default 8px all round.
+- Missing in code: Left slot (proposal: `start?: ReactNode` on DialogActions, pushed left with margin-right auto); Pager (proposal: MobileStepper inside DialogActions, full width; the Benchmarks help story puts it inside DialogContent today).
+- Examples out of date: Dialog stories show Text buttons "Action 1..n"; should show Cancel Outlined + Confirm Contained with check icon, Medium.
+- Design repo: Dialog.figma.tsx fixed (pointed at the page, mapped a non-existent "Open" prop) → commit 31f9b59.
+- Figma wording fix: Pager keeps MobileStepper Small Text buttons (description + usage bullet).
+- Dev repo fixes: proposed, not applied; need Igor's OK (outward-facing PR).
