@@ -57,7 +57,7 @@ Then open Storybook (`pnpm storybook`, localhost:6006) and compare each story wi
   - `## Known gap (not in this PR)`: Figma/code divergences found but out of scope.
   - `## Checks`: what ran, test counts, Storybook compared against Figma.
   - End with: `🤖 Generated with [Claude Code](https://claude.com/claude-code)`
-- Push the branch, create the PR with the right `--base`, and return the URL.
+- Push the branch, create the PR with the right `--base`, then assign it to `@me` (igormenezes-edge) and add the matching label (`feature` for feat, `fix` for fix...) per the global `pr-assignee-labels` skill. Return the URL.
 
 **Confirm before pushing or creating the issue/PR**, and say why: it is outward-facing work in the devs' repo, seen by the whole team. Once Igor has said "open the PR" for this group, that covers its issue, branch, push and PR.
 

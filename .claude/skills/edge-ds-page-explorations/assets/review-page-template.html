@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results dashboard versions</title>
+<meta name="claude:search" content="A review page for the redesign of an analytics product's Results dashboard: six pages, each with a conservative version A and four explorations B to E, shown as screenshots with short notes. Readers compare versions, open full-size screens and pick one per page. It looks like a design review contact sheet in teal and white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1716);--ink:light-dark(#212121,#e8efee);--mute:light-dark(#5f6b6a,#9fb0ae);--line:light-dark(#e3e8e8,#24312f);--soft:light-dark(#f5f7f7,#16211f);--brand:#009f9b;--deep:light-dark(#0e837d,#3cc4bf);--tint:light-dark(#ecfdfe,#10302e);--ok:light-dark(#2e7d32,#7bd17f);--err:light-dark(#c62828,#ff8a80);--women:#ac0235}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--deep)}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:#0e837d;color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+header h1{font-size:clamp(32px,4.4vw,48px);font-weight:700;margin-bottom:16px}
+header p{margin:0 0 14px;max-width:60ch;color:#e6f7f6}
+.ask{background:#fff;color:#0e3b39;border-radius:8px;padding:16px 18px;margin-top:18px}
+.ask b{display:block;font-family:Montserrat,sans-serif;margin-bottom:4px}
+.facts{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 0;padding:0;list-style:none}
+.facts li{font-size:14px;color:#d4f1ef}.facts b{display:block;font:700 30px/1 Montserrat,sans-serif;color:#fff}
+.sheet{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:6px;align-items:center;font-size:13px}
+.sheet .h{color:#d4f1ef;text-align:center;font-weight:600}
+.sheet .r{color:#fff;font-weight:600;padding-right:6px;white-space:nowrap}
+.sheet a{display:block;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#fff;outline:2px solid transparent;transition:outline-color .15s}
+.sheet a:hover,.sheet a:focus-visible{outline-color:#fff}
+.sheet img{width:100%;height:100%;object-fit:cover;object-position:top}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:10px 14px;border-radius:20px}
+nav.scroll a:hover{background:var(--tint);color:var(--deep)}
+.scroll{overflow-x:auto}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.lead{color:var(--mute);max-width:75ch;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mute);font-size:13px}
+td:first-child{font-weight:600;white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:24px}
+.rule{background:var(--soft);border-radius:8px;padding:14px 16px;font-size:14px}
+.rule b{display:block;font-family:Montserrat,sans-serif;font-size:15px;margin-bottom:2px}
+section.page{border-top:1px solid var(--line)}
+.ph{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.pill{font-size:13px;background:var(--tint);color:var(--deep);border-radius:20px;padding:4px 12px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.shot{all:unset;cursor:zoom-in;display:block;height:300px;overflow:hidden;background:#f5f5f5;position:relative;border-bottom:1px solid var(--line)}
+.shot:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.shot img{width:100%}
+.shot::after{content:"View full screen";position:absolute;right:10px;bottom:10px;background:rgba(33,33,33,.8);color:#fff;font-size:13px;padding:4px 10px;border-radius:14px}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font-size:17px;display:flex;gap:10px;align-items:baseline}
+.v{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font-size:14px}
+.card.a .v{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.cb ul{margin:0;padding-left:18px;font-size:14px}
+.cb li{margin-bottom:6px}
+.tag{font-size:13px;color:var(--mute)}
+.tag b{color:var(--ink);font-weight:600}
+.cb .fig{margin-top:auto;font-size:14px;font-weight:600}
+.next{background:var(--soft)}
+.next ol{padding-left:20px;max-width:75ch}.next li{margin-bottom:8px}
+footer{font-size:13px;color:var(--mute)}
+#lb{position:fixed;inset:0;background:rgba(10,20,19,.88);z-index:20;display:none;flex-direction:column}
+#lb.on{display:flex}
+#lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;color:#fff}
+#lb .bar span{font-weight:600}
+#lb button{font:600 15px "Open Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:0;background:#fff;color:#0e3b39;cursor:pointer}
+#lb .im{overflow:auto;flex:1;padding:0 16px 24px}
+#lb img{margin:0 auto;max-width:min(1140px,100%)}
+@media(max-width:860px){header .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}.sheet{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Results dashboard: 30 versions to review</h1>
+   <p>Every page of the Results dashboard now has a version A that stays close to today's screen, plus four explorations (B–E) that try more modern ways to read the same data.</p>
+   <p>None of them uses bright green or red fills with white text any more. Pass/fail is shown with softer signals: tints, outlines, icons, dots and tags.</p>
+   <ul class="facts"><li><b>6</b>pages</li><li><b>30</b>versions</li><li><b>0</b>design system changes</li></ul>
+   <div class="ask"><b>What we need from you</b>Pick one version per page, or say which parts to combine. Click any thumbnail to jump to it.</div>
+  </div>
+  <div class="sheet" id="sheet" aria-label="All versions at a glance"></div>
+ </div>
+</header>
+<nav class="scroll" id="nav" aria-label="Sections"></nav>
+
+<section class="band" id="pass-fail">
+ <div class="wrap">
+  <h2>How each version shows pass and fail</h2>
+  <p class="lead">Green and red mean "meets the EDGE Standard" or "does not". They are status colours, not brand colours, so they now sit on small marks rather than whole cells.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Page</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody id="tt"></tbody></table></div>
+  <div class="rules" id="rules"></div>
+ </div>
+</section>
+
+<main id="pages"></main>
+
+<section class="band next" id="before-you-pick">
+ <div class="wrap">
+  <h2>Before you pick</h2>
+  <ol>
+   <li><b>The pass/fail rules are inferred.</b> They were worked out from the current screens and reproduce every count on the Benchmark page, but someone who owns the scoring should confirm them.</li>
+   <li><b>Pay equity has no failing organization in the sample data.</b> All 6 assessed organizations pass, which matches Benchmark's "6 of 6", so the fail state appears only in the legends.</li>
+   <li><b>The sample data is the same 8 demo organizations everywhere.</b> Each version's notes say how it behaves with one organization and with 30 or more.</li>
+   <li><b>These are drafts.</b> Everything is built locally in the Figma file and nothing was added to the design system. After a version is picked, it is finished to the dev-ready standard and handed to developers.</li>
+  </ol>
+  <p><a id="figma-all" href="https://www.figma.com/design/hRDExlWcrMFC5TWw5I6U2H/Results-Dashboard?node-id=6016-3516">Open all versions in Figma</a></p>
+ </div>
+</section>
+<footer class="band"><div class="wrap">Screens show demo data. Figma file: Results Dashboard, section "Explored versions".</div></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Full screen version">
+ <div class="bar"><span id="lbt"></span><button id="lbc" type="button">Close</button></div>
+ <div class="im"><img id="lbi" alt=""></div>
+</div>
+
+<script>
+{
+const F='https://www.figma.com/design/hRDExlWcrMFC5TWw5I6U2H/Results-Dashboard?node-id=';
+const P=[
+{k:'benchmark',n:'Benchmark',d:'How many organizations meet each EDGE indicator, across all four pillars.',rule:'Counts per indicator ("x of 8 meet"), summed from the other five pages.',
+ v:[
+ ['A','Conservative','8005:4003',['Same structure as today: an indicator summary table, then an organization × indicator grid that scrolls sideways.','Pass/fail as check and cross icons, no filled cells.','Needs pagination at about 30 organizations.'],'Icons'],
+ ['B','Progress cards + pinned grid','8006:1519',['Each pillar becomes a card; every indicator shows "x of 8 meet" as a progress bar in the brand colour.','Organization column stays pinned while indicators scroll; status as small dots.','Cards don\'t change with the number of organizations; the grid paginates at 25.'],'Dots'],
+ ['C','Scorecard per organization','8007:1805',['One row per organization with a score per pillar and a segmented bar: green segment met, red not met, grey not applicable.','Rows expand to list every indicator with a status tag. No sideways scroll.','More indicators only add segments; sort by overall score.'],'Segments + tags'],
+ ['D','One tab per pillar','8007:3273',['Tabs split the 15 indicators by pillar, so each table fits without scrolling.','Indicator stats on top as small cards; soft tinted status pills in the table.','At most 5 columns per tab; add a "below standard only" filter for long lists.'],'Tinted pills'],
+ ['E','Dashboard overview','8008:2456',['Summary numbers first, then the 5 weakest indicators ranked.','The grid becomes a compact heat strip of small tinted squares with a check or cross, grouped by pillar.','15+ indicators fit without scrolling; rows sort by overall score.'],'Tinted squares']]},
+{k:'aggregated-view',n:'Aggregated view',d:'Compare the aggregated results of two groups of organizations side by side.',rule:'Uses each pillar\'s own standard (for example proportionality ≥ 60%).',
+ v:[
+ ['A','Conservative','8010:2857',['Same layout as today: two filter panels (Group A, Group B) and the same charts side by side, one pair of cards per pillar.','Charts rebuilt with the women and men chart colours.','Always exactly 2 groups; the page gets very tall (about 5,000 px).'],'Tinted chip'],
+ ['B','Paired bars','8011:3193',['Each metric shows Group A and Group B as paired bars in one card, so the difference is read directly.','Group colours (dark and light teal) are separate from the women and men colours. Filters collapse into two small group cards.','A third group would only add a bar per pair.'],'Icon'],
+ ['C','Comparison bar + tabs','8012:3529',['The two filter forms become one compact bar: a chip per group with its filters and an Edit action.','Tabs per pillar; inside, both groups sit side by side and each pair shows the difference in percentage points.','Page height stays around 1,600 px for any pillar.'],'Tinted pill'],
+ ['D','Difference table','8012:5106',['All indicators in one table: Group A, Group B and the difference in percentage points.','Values with an EDGE Standard get a small check or cross beside a plain number.','Groups come from saved filter sets; charts can open per row in a side panel.'],'Value + icon'],
+ ['E','One group first','8012:6059',['Opens with a single group (the most common visit) and an "Add comparison group" action.','Dot plots: women and men on one line, with the EDGE range shaded behind and an icon beside the value.','Adding a group adds an outlined second pair of dots, not duplicate cards.'],'Icon + shaded band']]},
+{k:'representation',n:'Representation',d:'Shows the gender composition at each level of responsibility and whether it meets the EDGE Standards for representation of both women and men.',rule:'A level meets the standard when women and men are each at least 30%.',
+ v:[
+ ['A','Conservative','8013:4364',['Same table as today: organization × level with women and men columns, sideways scroll for the 6th level.','Bright fills become soft tinted cells with dark status text, so numbers stay readable.','One row per organization; paginate beyond 30.'],'Tinted cells'],
+ ['B','Mini bars + icon','8014:4639',['One column per level, so all 6 levels fit without scrolling.','Each cell has a tiny women/men bar, the shares as text and a check or cross icon.','More levels would scroll sideways with the organization column pinned.'],'Icon'],
+ ['C','Level picker + dot plot','8014:5465',['Pick a level; every organization is one line on a 0–100% axis with women and men dots and the 30–70% range shaded.','Inside the band meets, outside does not, confirmed by an icon. A summary below shows how many organizations meet each level.','Readable up to about 40 lines; then sort by distance from the range.'],'Band + icon'],
+ ['D','Summary tiles + outlined pills','8015:5566',['Six tiles answer "how many organizations meet each level?" before the table.','Pass/fail as an outlined pill (thin status border, status text) on a white cell, with no tint.','Tiles stay at 6; the table grows by rows.'],'Outlined pills'],
+ ['E','Organization cards','8015:6206',['One card per organization, readable on its own (good for summaries and printing).','Each level shows a women/men split bar; pass/fail is a small dot, the subtlest signal on this page.','Header counts "x of n levels meet"; 2 cards per row.'],'Dots']]},
+{k:'pay-equity',n:'Pay equity',d:'Shows the results of the unexplained gender pay gap assessment and whether they meet the EDGE Standards.',rule:'The unexplained pay gap is within the organization\'s threshold (±3% or ±5%).',
+ v:[
+ ['A','Reproduction','8016:5817',['Same table as today: base salary only, including cash benefits, EDGE threshold.','Soft tinted cells replace bright fills; the threshold stays plain text.','Organizations not assessed show N/A on a plain cell.'],'Tinted cells'],
+ ['B','Pay-gap dot plot','8016:6370',['Each organization is a row on a shared −10% to +10% scale; the shaded band is its own threshold.','Filled dot = base salary, ring = including cash benefits. You can see how close each result is to the limit.','36 px per row, so 30+ organizations stay readable.'],'Icon'],
+ ['C','Status tags','8016:6960',['Plain numbers; the result moves to its own column with the design system Status Tag.','The threshold sits next to the values so the comparison reads left to right.','Organizations not assessed get one neutral "Not assessed" label.'],'Tag'],
+ ['D','Summary numbers + inline bars','8017:6647',['Four summary numbers first (how many meet, how many assessed, average gaps).','Each value is a small bar from 0 inside its threshold band; the result is coloured text only.','Bars keep the same ±10% scale for comparison.'],'Coloured text'],
+ ['E','Organization cards','8017:7273',['One card per organization with a mini threshold scale per pay measure: shaded zone is allowed, the marker is the result.','Pass/fail in the card header as text plus icon; not assessed organizations get a short empty card.','Sort by largest gap first for long lists.'],'Text + icon']]},
+{k:'effectiveness',n:'Effectiveness of policies and practices',d:'Shows the score for each of the five areas of analysis and whether each meets the EDGE Standards.',rule:'An area meets the standard at a score of 65% or more.',
+ v:[
+ ['A','Reproduction','8018:7187',['Same table as today: one row per organization, one column per area, score in each cell.','Soft tinted cells with bold status text replace bright fills.','Rows grow with organizations; the 5 area columns are fixed.'],'Tinted cells'],
+ ['B','Score bars','8018:7753',['Each score has a pass/fail icon and a small bar with a tick at 65%, showing how far above or below the line it is.','Bars use the brand colour; red and green appear only in the icon.','Same columns as A.'],'Icon'],
+ ['C','Status tags','8018:8581',['The score sits inside the Status Tag: colour on a small pill, never a whole cell.','An "Areas met" column gives each organization a total out of 5.','Sortable by any area or by areas met.'],'Tag'],
+ ['D','Dot strip per area','8019:8218',['One card per area: every organization is a dot on a 0–100% strip with the 65% line.','Your own organization is ringed; organizations below the line are listed under each strip.','A strip holds 1 to 100+ organizations; the 5 cards are fixed.'],'Coloured dots'],
+ ['E','Dot grid + area totals','8019:8765',['Column headers carry each area\'s total ("5 of 8 meet" with a mini bar).','Cells are plain scores with a small status dot, like flags on a finance dashboard.','Totals update with the filters.'],'Dot + value']]},
+{k:'inclusive-culture',n:'Inclusive culture',d:'Shows the employee survey results for each question and whether they meet the EDGE Standards.',rule:'A question meets the standard when at least 50% of women and of men agree.',
+ v:[
+ ['A','Reproduction','8020:8768',['Same view as today: a block per organization with agree, neutral and disagree rows per gender, one column per question, sideways scroll.','Check and cross per gender on the agree row, now design system status icons.','Grows fast: 30 organizations = 210 rows.'],'Icons'],
+ ['B','Agreement bars per question','8021:9125',['One question per tab. Each organization gets two bars (women, men) split into agree, neutral and disagree.','Neutral colours (teal and greys); a 50% line and a small icon per gender.','2 bars per organization instead of 30 rows of cells.'],'Icon'],
+ ['C','Question list + detail','8021:9777',['A list on the left shows every question with "x of 8 meet"; the right shows the selected question for each organization.','Women vs men agreement and the gap in percentage points; result as a Status Tag.','More questions only grow the list.'],'Tag'],
+ ['D','Organization cards','8022:9741',['One small card per organization, 3 per row: women and men agreement as two thin bars per question, with a 50% tick.','A small dot when both reach the standard; header counts "x of 5 questions meet".','About 10 rows of cards for 30 organizations.'],'Dots'],
+ ['E','Women vs men grid','8022:10843',['Organizations × questions; each cell is a mini dot plot: women dot, men dot and the shaded ≥ 50% zone.','The line between the dots is the gender gap; a small icon gives pass/fail.','All 5 questions fit without scrolling; one row per organization.'],'Icon + shaded zone']]}
+];
+const img=(p,v)=>'img/'+({benchmark:'bench','aggregated-view':'agg',representation:'rep','pay-equity':'pay',effectiveness:'eff','inclusive-culture':'inc'}[p.k])+'-'+v[0].toLowerCase()+'.jpg';
+const id=(p,v)=>p.k+'-'+v[0].toLowerCase();
+const short={benchmark:'Benchmark','aggregated-view':'Aggregated','representation':'Representation','pay-equity':'Pay equity','effectiveness':'Effectiveness','inclusive-culture':'Inclusive culture'};
+document.getElementById('sheet').innerHTML='<span></span>'+['A','B','C','D','E'].map(x=>`<span class="h">${x}</span>`).join('')+P.map(p=>`<span class="r">${short[p.k]}</span>`+p.v.map(v=>`<a href="#${id(p,v)}" title="${p.n} ${v[0]}: ${v[1]}"><img src="${img(p,v)}" alt="${p.n} version ${v[0]}" loading="lazy"></a>`).join('')).join('');
+document.getElementById('nav').innerHTML='<a href="#pass-fail">Pass and fail</a>'+P.map(p=>`<a href="#${p.k}">${short[p.k]}</a>`).join('')+'<a href="#before-you-pick">Before you pick</a>';
+document.getElementById('tt').innerHTML=P.map(p=>`<tr><td>${p.n}</td>${p.v.map(v=>`<td>${v[4]}</td>`).join('')}</tr>`).join('');
+document.getElementById('rules').innerHTML=P.map(p=>`<div class="rule"><b>${p.n}</b>${p.rule}</div>`).join('');
+document.getElementById('pages').innerHTML=P.map(p=>`<section class="band page" id="${p.k}"><div class="wrap">
+ <div class="ph"><h2>${p.n}</h2><span class="pill">${p.rule}</span></div>
+ <p class="lead">${p.d}</p>
+ <div class="cards">${p.v.map(v=>`<article class="card ${v[0]==='A'?'a':''}" id="${id(p,v)}">
+  <button class="shot" type="button" data-src="${img(p,v)}" data-t="${p.n} · ${v[0]} ${v[1]}" aria-label="View ${p.n} version ${v[0]} full screen"><img src="${img(p,v)}" alt="${p.n} version ${v[0]}: ${v[1]}" loading="lazy"></button>
+  <div class="cb"><h3><span class="v">${v[0]}</span>${v[1]}</h3>
+  <div class="tag">Pass/fail: <b>${v[4]}</b>${v[0]==='A'?' · close to today\'s screen':''}</div>
+  <ul>${v[3].map(x=>`<li>${x}</li>`).join('')}</ul>
+  <a class="fig" href="${F}${v[2].replace(':','-')}">Open in Figma</a></div></article>`).join('')}</div></div></section>`).join('');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbt=document.getElementById('lbt'),lbc=document.getElementById('lbc');
+let last=null;
+const close=()=>{lb.classList.remove('on');lbi.removeAttribute('src');if(last)last.focus();};
+document.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b)return;last=b;lbi.src=b.dataset.src;lbi.alt=b.dataset.t;lbt.textContent=b.dataset.t;lb.classList.add('on');lb.querySelector('.im').scrollTop=0;lbc.focus();});
+lbc.addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('im'))close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close();});
+}
+</script>
+</body>
+</html>

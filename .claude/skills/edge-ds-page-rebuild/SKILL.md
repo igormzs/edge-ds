@@ -7,6 +7,8 @@ description: Rebuild a product page or page group (Empower, Pay Tool, Analytics,
 
 Every rebuild so far (Action Plan, Settings, Pay Tool Access + Setup, Home, Analytics, AI Module, Benchmarks) followed the same shape: **evaluate, Igor signs off, build, audit, promote locals, open one dev PR.** Never skip the sign-off between evaluate and build.
 
+**Several versions or explorations wanted (A + B–E)?** Use the `edge-ds-page-explorations` skill instead: it keeps everything local (no DS changes) until Igor picks a version, then returns here for the audit, promotion and dev PR.
+
 Load `figma:figma-use` before any `use_figma` call (plus `figma:figma-generate-design` for building). DS file: `fLQNXhHQhKBZzWnJGtUcwn`.
 
 ## 1. Evaluate (read-only)
@@ -49,4 +51,5 @@ Required: **0 raw fills/strokes, 0 non-EDGE variables, 0 unstyled text, 0 `Doc /
 - `setProperties` on a nested instance invalidates sibling refs. Re-query after each change.
 - A FILL child must not be ABSOLUTE-positioned; fix `layoutPositioning` first. `createAutoLayout()` defaults to a white fill.
 - Adding a row to a published `<NavigationMenu>` preset shifts consumer overrides (`edge_ds_nav_row_insert_override_shift`).
+- Hidden children of a library instance are not reachable via the API (e.g. `<Tabs>` shows 3 of 10 tabs): ask Igor to unhide extra tabs in the UI. Hiding a visible child drops it from `.children`, so hide from the last index first.
 - Overlay/prototype settings are read-only in the API, and `devStatus` can't be set. Tell Igor to set these in the UI.
