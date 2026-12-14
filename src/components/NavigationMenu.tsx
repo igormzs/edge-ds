@@ -43,7 +43,7 @@ import { NavSidebarCollapseIcon, NavSidebarExpandIcon } from './icons/Navigation
  *   - EDGEplus analytics  -> NavChartEdgePlusIcon
  *   - Benchmarks          -> NavBenchmarksIcon
  *   - Action plan         -> NavActionPlanIcon
- *   - Downloads           -> NavDownloadFolderIcon
+ *   - Your EDGE Reports   -> NavDownloadFolderIcon
  */
 
 const OPEN_SANS = '"Open Sans", sans-serif';

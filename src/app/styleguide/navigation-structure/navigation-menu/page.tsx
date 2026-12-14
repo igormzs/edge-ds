@@ -89,7 +89,7 @@ const demoItems: NavigationMenuItemData[] = [
     ],
   },
   { id: 'action-plan', label: 'Action plan', icon: <NavActionPlanIcon /> },
-  { id: 'downloads', label: 'Downloads', icon: <NavDownloadFolderIcon /> },
+  { id: 'downloads', label: 'Your EDGE Reports', icon: <NavDownloadFolderIcon /> },
 ];
 
 const codeSnippet = `import { NavigationMenu, type NavigationMenuItemData } from '@/components/NavigationMenu';
