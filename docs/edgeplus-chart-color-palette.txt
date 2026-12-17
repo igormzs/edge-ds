@@ -1,0 +1,35 @@
+COLOR PALETTE FOR EDGEPLUS REPRESENTATION CHARTS
+In order of importance / priority
+Source: reference image shared by Igor, 2026-12-17
+
+CATEGORY PALETTE
+ 1  #1D5E89
+ 2  #931717
+ 3  #C8A000
+ 4  #3C790C
+ 5  #850B62
+ 6  #296868
+ 7  #B8605B
+ 8  #B86315
+ 9  #044A00
+10  #580F54
+11  #06356D
+12  #524021
+13  #8F2504
+14  #668503
+15  #3E2683
+16  #FF6600
+17  #5ED49C
+18  #D900A8  (see note)
+19  #23C1D6
+20  #6F4C9B
+
+GENDER REPRESENTATIVE PALETTE
+Men              #00898C
+Women            #AC0235
+Non-binary       #84D9D9
+Not to identify  #878481
+
+NOTE
+Color 18 is labelled #8F2504 in the source image, the same code as color 13,
+but its swatch is magenta. #D900A8 was read from the swatch itself.

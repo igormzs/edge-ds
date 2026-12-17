@@ -860,3 +860,9 @@ The only net changes:
 - Dev branch `feat/dialog-actions-modal-types` (local): c5c6902 + d1b72ff (footer icons use currentColor; MobileStepper transparent, Progress on Surface/Paper). All checks green, Storybook compared visually. PR pending Igor's OK (one package).
 
 - 2026-12-15 `<EmpowerHeader> | App` Layout=Sidebar (Offline + Online): padding changed 24/24 → 16 left (Sizing/2) / 40 right (Sizing/5), per Igor after dev review. Left edge now lines up with the nav rail icons (collapsed + expanded), right edge with the page content margin. Classic variants unchanged. Logo moves 12px left of the exact frame centre (asymmetric padding). Needs publish.
+
+### 2026-12-17 — Chart category tokens + ReportFileCell PDF
+- New tokens `Components/Chart/Category/1` to `20` (EDGE palette; FRAME_FILL, SHAPE_FILL, STROKE_COLOR) for client-defined categories in EDGEplus representation charts. Raw values: no primitive has these colours. Source: `docs/edgeplus-chart-color-palette.txt`. Assign by position, repeat after 20.
+- Label on top: Brand/White, or Semantic/Text/Primary on 3, 16, 17 and 19. Colours 7, 8 and 14 reach only 4.3:1 with white.
+- `<ReportFileCell>` State=Uploaded: FilePPT → FilePDF (published).
+- Not in code yet: both go in the final dev package. Tokens need publish.
