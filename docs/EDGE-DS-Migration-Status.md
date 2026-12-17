@@ -865,4 +865,4 @@ The only net changes:
 - New tokens `Components/Chart/Category/1` to `20` (EDGE palette; FRAME_FILL, SHAPE_FILL, STROKE_COLOR) for client-defined categories in EDGEplus representation charts. Raw values: no primitive has these colours. Source: `docs/edgeplus-chart-color-palette.txt`. Assign by position, repeat after 20.
 - Label on top: Brand/White, or Semantic/Text/Primary on 3, 16, 17 and 19. Colours 7, 8 and 14 reach only 4.3:1 with white.
 - `<ReportFileCell>` State=Uploaded: FilePPT → FilePDF (published).
-- Not in code yet: both go in the final dev package. Tokens need publish.
+- Not in code yet: both go in the final dev package. Tokens published 2026-12-17 and bound on the Comparison Age tab.
