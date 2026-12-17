@@ -867,4 +867,4 @@ The only net changes:
 - `<ReportFileCell>` State=Uploaded: FilePPT → FilePDF (published).
 - Not in code yet: both go in the final dev package. Tokens published 2026-12-17 and bound on the Comparison Age tab.
 - 2026-12-17 Library published (header padding + icon swap + Overview tile), verified CURRENT. Pay Tool Setup (VYhx22…, section 2126:12514): 31 `<EmpowerHeader> | App` instances swapped to the new variants (all 16/40, texts kept); Igor's detached test header in "What's new - Entry (Variables page)" replaced by a fresh instance (2191:19040, tooltip hidden).
-- 2026-12-17 `<EmpowerHeader> | App` Status=Online (Classic + Sidebar): status label now "The tool is now working online" (was the offline text). Tooltip text in the Online variants still says "operates offline" (flagged, awaiting copy). Code story/test aligned on edge-ds#75. Needs publish.
+- 2026-12-17 `<EmpowerHeader> | App` Status=Online (Classic + Sidebar): status label now "The tool is now working online" (was the offline text). Online tooltip (Igor): "Although the tool usually operates offline, it is temporarily online on this page only.". Code story/test aligned on edge-ds#75. Needs publish.
