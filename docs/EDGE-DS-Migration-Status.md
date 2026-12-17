@@ -866,3 +866,4 @@ The only net changes:
 - Label on top: Brand/White, or Semantic/Text/Primary on 3, 16, 17 and 19. Colours 7, 8 and 14 reach only 4.3:1 with white.
 - `<ReportFileCell>` State=Uploaded: FilePPT → FilePDF (published).
 - Not in code yet: both go in the final dev package. Tokens published 2026-12-17 and bound on the Comparison Age tab.
+- 2026-12-17 Library published (header padding + icon swap + Overview tile), verified CURRENT. Pay Tool Setup (VYhx22…, section 2126:12514): 31 `<EmpowerHeader> | App` instances swapped to the new variants (all 16/40, texts kept); Igor's detached test header in "What's new - Entry (Variables page)" replaced by a fresh instance (2191:19040, tooltip hidden).
