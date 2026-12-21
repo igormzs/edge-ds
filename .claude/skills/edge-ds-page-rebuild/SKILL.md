@@ -46,7 +46,8 @@ Required: **0 raw fills/strokes, 0 non-EDGE variables, 0 unstyled text, 0 `Doc /
 
 ## Known API limits (don't fight them)
 
-- Layers inside an instance can't be resized via the API (the UI can). Detach the row wrapper only, or ask Igor to set widths by hand.
+- Layers inside an instance can't be resized via the API (the UI can). Detach the row wrapper only, or ask Igor to set widths by hand. The call fails silently (the width stays the same). For data-driven widths such as progress fills, make the value a variant and give the fill a SCALE constraint (as in `<Progress> | Bar`). Don't use `<Progress> | Linear`: its fill width comes from a hidden text layer.
+- DS text-style IDs end with a trailing comma (`S:<key>,`). Copy them as JSON. Without the comma, `setTextStyleIdAsync` fails silently and the text stays Inter, so check `t.textStyleId === id` after setting it.
 - `importComponentSetByKeyAsync` inside the DS file returns a remote copy. Use local node IDs there.
 - `setProperties` on a nested instance invalidates sibling refs. Re-query after each change.
 - A FILL child must not be ABSOLUTE-positioned; fix `layoutPositioning` first. `createAutoLayout()` defaults to a white fill.
