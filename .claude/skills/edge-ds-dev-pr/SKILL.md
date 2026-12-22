@@ -44,7 +44,7 @@ GH_TOKEN=$(gh auth token --user igormenezes-edge) gh pr list --state all --limit
 ```bash
 pnpm tokens:generate && pnpm typecheck && pnpm test && pnpm tokens:check && pnpm lint && pnpm build-storybook
 ```
-Then open Storybook (`pnpm storybook`, localhost:6006) and compare each story with its Figma master. Report failures honestly, with the output; never push red.
+Then open Storybook (`pnpm storybook`, localhost:6006) and compare each story with its Figma master. Without a browser tool, serve `storybook-static` (`python3 -m http.server`) and screenshot `iframe.html?id=<story-id>` with headless Chrome. Run prettier only on files you touched: a run over `src/tokens` reformats unrelated files (e.g. `card.ts`), so revert any unrelated diff before committing. Report failures honestly, with the output; never push red.
 
 ## 5. PR
 
