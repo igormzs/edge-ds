@@ -132,6 +132,15 @@ export const edgeTypography = {
     letterSpacing: 0.9,
     textTransform: 'uppercase',
   },
+  /** Figma `typography/overline-xs`: overline at 8px (StatusTag Small). */
+  'overline-xs': {
+    fontFamily: OPEN_SANS,
+    fontSize: 8,
+    fontWeight: 600,
+    lineHeight: 2.66,
+    letterSpacing: 0.9,
+    textTransform: 'uppercase',
+  },
 } as const satisfies Record<string, CSSProperties>;
 
 /** Figma `button/label-*` — semi-bold uppercase labels derived from the body scale. */
@@ -236,6 +245,7 @@ declare module '@mui/material/styles' {
     'body-sm-bold': CSSProperties;
     'body-xs-regular': CSSProperties;
     'body-xs-italic': CSSProperties;
+    'overline-xs': CSSProperties;
   }
 
   interface TypographyVariantsOptions {
@@ -254,6 +264,7 @@ declare module '@mui/material/styles' {
     'body-sm-bold'?: CSSProperties;
     'body-xs-regular'?: CSSProperties;
     'body-xs-italic'?: CSSProperties;
+    'overline-xs'?: CSSProperties;
   }
 }
 
@@ -274,6 +285,7 @@ declare module '@mui/material/Typography' {
     'body-sm-bold': true;
     'body-xs-regular': true;
     'body-xs-italic': true;
+    'overline-xs': true;
   }
 }
 
