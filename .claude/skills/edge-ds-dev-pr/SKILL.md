@@ -36,6 +36,7 @@ GH_TOKEN=$(gh auth token --user igormenezes-edge) gh pr list --state all --limit
 - Read the live Figma masters (`get_design_context` after loading `figma:figma-design-to-code`) for every value. Don't copy values from the design repo's code without checking them.
 - Follow the repo's own patterns: look at a sibling in `src/components/<Sibling>/` first (component, `index.ts` export, story in `src/stories/`, tests, tokens in `src/tokens`, theme adapter in `src/theme`).
 - Tokens: add to `src/tokens`, then run `pnpm tokens:generate`. Map each Figma token name 1:1.
+- Every `--edge-*` variable a component's SCSS reads must be set on its own root `style` from the TS token model, merged with the consumer's `style` (see `TabPanel` in Tabs.tsx). Never rely on the global `tokens.css` (`docs/style-tokens.md` › Component authoring convention). For typography use `typographyVars('bodySm', …)` from `src/styles/typographyVars.ts`. Add a test that the vars render on the root.
 - Map Figma props to code props explicitly, and write the mapping in the PR.
 - Add a story per component (Playground + the real Figma example) and tests.
 
